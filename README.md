@@ -2,6 +2,14 @@
 
 Which relics did your hero carry on their last run? Open **Relic Journal** beside **Play** on the Super Fantasy Kingdom title menu to look through your completed runs and inspect the relics you finished with.
 
+## Installation
+
+Get the released mod from [Thunderstore](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/RelicLoadoutJournal/).
+
+Install **RelicLoadoutJournal** by **GKJ** in your Super Fantasy Kingdom profile using a Thunderstore-compatible mod manager, then launch the game with that profile.
+
+For manual installation, install the two BepInEx dependencies listed for this package, then copy `plugins/RelicLoadoutJournal.dll` from the ZIP into `BepInEx/plugins/`. To back up your journal, copy `RelicLoadoutJournal/profile-N` from the game's save directory.
+
 ## Features
 
 - **A history for each save profile.** Accepting a run's final result records its kingdom, hero, final day, completion date and held relics. Continuing a save or replaying the same completion keeps one entry for that run.
@@ -15,6 +23,12 @@ Which relics did your hero carry on their last run? Open **Relic Journal** besid
 3. Choose **Older run** or **Newer run** to browse. Select a relic icon, or use **Previous relic** and **Next relic** to step through the entire loadout.
 4. Use the game's **Back** control to return to the title menu with **Relic Journal** focused.
 
+## Compatibility
+
+Tested on Super Fantasy Kingdom **0.8.070** with [Daybook](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/Daybook/), [Weekly Contracts](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/WeeklyContracts/), [Cursed Relics](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/CursedRelics/) and [Achievement Enabler](https://thunderstore.io/c/super-fantasy-kingdom/p/ownlyme/AchievementEnabler/).
+
+The journal can display relics supplied by content mods while those mods are installed. It keeps the saved ID if a relic later becomes unavailable.
+
 ## Screenshots
 
 ![Human journal at 1× showing Valka’s day-13 run with Tree selected.](docs/screenshots/current/human-journal-1x.png)
@@ -27,21 +41,11 @@ Which relics did your hero carry on their last run? Open **Relic Journal** besid
 
 The screenshots were captured on game build 0.8.069.
 
-## Compatibility
-
-Tested on Super Fantasy Kingdom **0.8.070** with [Daybook](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/Daybook/), [Weekly Contracts](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/WeeklyContracts/), [Cursed Relics](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/CursedRelics/) and [Achievement Enabler](https://thunderstore.io/c/super-fantasy-kingdom/p/ownlyme/AchievementEnabler/).
-
-The journal can display relics supplied by content mods while those mods are installed. It keeps the saved ID if a relic later becomes unavailable.
-
-## Installation
-
-Install **RelicLoadoutJournal** by **GKJ** in your Super Fantasy Kingdom profile using a Thunderstore-compatible mod manager, then launch the game with that profile.
-
-For manual installation, install the two BepInEx dependencies listed for this package, then copy `plugins/RelicLoadoutJournal.dll` from the ZIP into `BepInEx/plugins/`. To back up your journal, copy `RelicLoadoutJournal/profile-N` from the game's save directory.
-
 ## Development
 
-Build on Windows with the .NET SDK, Python 3, a local game installation and a BepInEx 5 profile. The project defaults to the Steam library on D: and a Thunderstore profile named `Relic Loadout Journal Dev`. Override either with MSBuild properties `GameDir` and `ProfileDir`.
+Set the build inputs in the [contributor guide](CONTRIBUTING.md#build-and-test) before running the build or package commands.
+
+Build on Windows using the .NET SDK and Python 3. Select the game build and BepInEx 5 profile using the [contributor guide](CONTRIBUTING.md#build-and-test).
 
 ```powershell
 dotnet build -c Release
@@ -55,7 +59,13 @@ For gameplay review, use a copied save in an isolated game data location. A BepI
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and commit conventions.
 
-## License
+See the [Thunderstore player guide](thunderstore/README.md) for the packaged README source.
+
+## Contributing
+
+See the [contributing guide](CONTRIBUTING.md) for workflow and issue reports.
+
+## License and Credits
 
 Original mod code is licensed under the [MIT License](LICENSE). Super Fantasy Kingdom and its assets belong to their respective owners.
 

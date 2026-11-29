@@ -80,10 +80,11 @@ def worker(game, core, exe, dll, save):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--save", type=Path, required=True, help="Copy of a profile's *_game.data")
-    parser.add_argument("--game", type=Path, default=Path(r"D:\SteamLibrary\steamapps\common\Super Fantasy Kingdom"))
-    parser.add_argument("--profile", type=Path, default=Path(os.environ["APPDATA"]) /
-                        "Thunderstore Mod Manager/DataFolder/SuperFantasyKingdom/profiles/Relic Loadout Journal Dev")
+    parser.add_argument("--game", type=Path, default=os.environ.get("GameDir") or None)
+    parser.add_argument("--profile", type=Path, default=os.environ.get("ProfileDir") or None)
     args = parser.parse_args()
+    if args.game is None or args.profile is None:
+        parser.error("set GameDir and ProfileDir or pass --game and --profile")
     game = args.game.resolve()
     core = args.profile.resolve() / "BepInEx/core"
     managed = game / "Super Fantasy Kingdom_Data/Managed"
