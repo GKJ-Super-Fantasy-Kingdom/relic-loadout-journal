@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace RelicLoadoutJournal
 {
-    [BepInPlugin(Id, "Relic Loadout Journal", "0.1.4")]
+    [BepInPlugin(Id, "Relic Loadout Journal", "0.1.5")]
     public sealed class Plugin : BaseUnityPlugin
     {
         internal const string Id = "sfk.relicloadoutjournal";
@@ -18,6 +18,15 @@ namespace RelicLoadoutJournal
 
         private void Awake()
         {
+            const string testedGameVersion = "0.8.071";
+            var runningGameVersion = UnityEngine.Application.version;
+            if (!System.Version.TryParse(runningGameVersion, out var gameVersion) ||
+                gameVersion > new System.Version(testedGameVersion))
+            {
+                Logger.LogWarning($"Super Fantasy Kingdom {runningGameVersion} is untested for this mod. " +
+                    $"Last tested on {testedGameVersion}. If you encounter an issue while playing with this mod, report it at https://github.com/GKJ-Super-Fantasy-Kingdom/relic-loadout-journal/issues");
+            }
+
             instance = this;
             patches = new Harmony(Id);
             patches.PatchAll(typeof(Plugin).Assembly);

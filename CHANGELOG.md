@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5 - 2026-12-01
+
+- Verify compatibility with Super Fantasy Kingdom 0.8.071.
+- Ask players to report an issue only if they encounter a problem while using the mod on an unverified build.
+
 ## 0.1.4
 
 - Match the game’s stepped button borders for hover, controller focus and press, with muted styling for unavailable directions.

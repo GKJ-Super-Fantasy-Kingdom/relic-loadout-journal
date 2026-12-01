@@ -1,6 +1,6 @@
 {
   "name": "RelicLoadoutJournal",
-  "version_number": "0.1.4",
+  "version_number": "0.1.5",
   "website_url": "https://github.com/GKJ-Super-Fantasy-Kingdom/relic-loadout-journal",
   "description": "Browse completed runs from the title menu. See the final day, hero, kingdom, and relics you finished with.",
   "dependencies": [
